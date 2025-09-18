@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Hall Tour</title>
+    <!-- Tailwind CSS for basic styling and responsiveness -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the body and container */
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f0f2f5; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Full viewport height */
+            margin: 0;
+            padding: 20px; /* Padding around the content */
+            box-sizing: border-box;
+        }
+
+        /* Styles for the Photo Sphere Viewer container */
+        #viewer {
+            width: 100%;
+            max-width: 900px; /* Max width for larger screens */
+            height: 500px; /* Fixed height for the viewer */
+            border-radius: 12px; /* Rounded corners */
+            overflow: hidden; /* Ensure content respects border-radius */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            background-color: #ffffff; /* White background for the viewer */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            #viewer {
+                height: 400px; /* Adjust height for tablets */
+            }
+        }
+
+        @media (max-width: 480px) {
+            #viewer {
+                height: 300px; /* Adjust height for mobile phones */
+            }
+        }
+    </style>
+    <!-- Photo Sphere Viewer library requires Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/photo-sphere-viewer@4/dist/photo-sphere-viewer.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photo-sphere-viewer@4/dist/photo-sphere-viewer.min.css">
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+    <div class="bg-white p-6 rounded-xl shadow-lg mb-8 max-w-2xl w-full text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Explore Our Virtual Hall Tour</h1>
+        <p class="text-gray-600">
+            Welcome to our interactive virtual tour! Use your mouse to drag and look around, or scroll to zoom in and out.
+            Experience the hall as if you were truly there.
+        </p>
+    </div>
+
+    <!-- Container for the virtual tour viewer -->
+    <div id="viewer" class="rounded-xl"></div>
+
+    <script>
+        // Ensure the DOM is fully loaded before initializing the viewer
+        window.onload = function() {
+            // Initialize the Photo Sphere Viewer
+            const viewer = new PhotoSphereViewer.Viewer({
+                container: 'viewer', // The ID of the HTML element where the viewer will be embedded
+                panorama: 'https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@4.1.0/examples/assets/sphere.jpg', // URL of your 360-degree panoramic image
+                caption: 'Virtual Tour of a Grand Hall', // Optional caption for the tour
+                loadingImg: 'https://placehold.co/100x100/E0E0E0/808080?text=Loading...', // Placeholder image while loading
+                navbar: [ // Customize the navigation bar
+                    'zoom', // Zoom controls
+                    'move', // Move controls
+                    'caption', // Show caption
+                    'fullscreen' // Fullscreen button
+                ],
+                mousewheel: true, // Enable mouse wheel zoom
+                touchmoveTwoFingers: true, // Enable two-finger touch move on mobile
+                fisheye: false, // Disable fisheye effect
+                defaultZoomLvl: 50, // Default zoom level (0-100)
+                defaultPitch: 0, // Default vertical angle (radians)
+                defaultYaw: 0, // Default horizontal angle (radians)
+                lang: { // Language settings for controls
+                    zoom: 'Zoom',
+                    move: 'Move',
+                    fullscreen: 'Fullscreen',
+                    caption: 'Caption'
+                }
+            });
+
+            // Optional: Add event listeners or further customizations
+            viewer.on('ready', () => {
+                console.log('Photo Sphere Viewer is ready!');
+            });
+
+            viewer.on('position-updated', (e) => {
+                // console.log(`Position updated: Pitch=${e.pitch}, Yaw=${e.yaw}`);
+            });
+
+            // Handle window resize to ensure responsiveness (Photo Sphere Viewer handles most of it, but good practice)
+            window.addEventListener('resize', () => {
+                viewer.resize();
+            });
+        };
+    </script>
+</body>
+</html>
